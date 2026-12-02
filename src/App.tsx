@@ -38,7 +38,7 @@ export const App: React.FC = () => {
       {/* Move this markup to Pagination */}
       <Pagination
         total={42}
-        perPage={3}
+        perPage={5}
         currentPage={1}
         onPageChange={page => console.log(page)}
       />

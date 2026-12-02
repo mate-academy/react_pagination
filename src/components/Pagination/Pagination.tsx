@@ -1,3 +1,5 @@
+import { getNumbers } from '../../utils';
+
 type Props = {
   total: number;
   perPage: number;
@@ -10,8 +12,11 @@ export const Pagination = ({
   perPage,
   currentPage,
   onPageChange,
-}: Props) => (
-  <>
+}: Props) => {
+  const pageTotal = Math.ceil(total / perPage);
+  const arr = getNumbers(1, pageTotal);
+
+  return (
     <ul className="pagination">
       <li className="page-item disabled">
         <a
@@ -20,55 +25,17 @@ export const Pagination = ({
           href="#prev"
           aria-disabled="true"
         >
-          «
+          «{pageTotal}
         </a>
       </li>
 
-      <li className="page-item active">
-        <a data-cy="pageLink" className="page-link" href="#1">
-          1
-        </a>
-      </li>
-      <li className="page-item">
-        <a data-cy="pageLink" className="page-link" href="#2">
-          2
-        </a>
-      </li>
-      <li className="page-item">
-        <a data-cy="pageLink" className="page-link" href="#3">
-          3
-        </a>
-      </li>
-      <li className="page-item">
-        <a data-cy="pageLink" className="page-link" href="#4">
-          4
-        </a>
-      </li>
-      <li className="page-item">
-        <a data-cy="pageLink" className="page-link" href="#5">
-          5
-        </a>
-      </li>
-      <li className="page-item">
-        <a data-cy="pageLink" className="page-link" href="#6">
-          6
-        </a>
-      </li>
-      <li className="page-item">
-        <a data-cy="pageLink" className="page-link" href="#7">
-          7
-        </a>
-      </li>
-      <li className="page-item">
-        <a data-cy="pageLink" className="page-link" href="#8">
-          8
-        </a>
-      </li>
-      <li className="page-item">
-        <a data-cy="pageLink" className="page-link" href="#9">
-          9
-        </a>
-      </li>
+      {arr.map(num => (
+        <li key={num} className="page-item">
+          <a data-cy="pageLink" className="page-link" href={`#${num}`}>
+            {num}
+          </a>
+        </li>
+      ))}
 
       <li className="page-item">
         <a
@@ -81,5 +48,5 @@ export const Pagination = ({
         </a>
       </li>
     </ul>
-  </>
-);
+  );
+};
