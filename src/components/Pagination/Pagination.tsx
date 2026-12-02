@@ -1,4 +1,5 @@
 import { getNumbers } from '../../utils';
+import cn from 'classnames';
 
 type Props = {
   total: number;
@@ -10,11 +11,14 @@ type Props = {
 export const Pagination = ({
   total,
   perPage,
-  currentPage,
+  currentPage = 1,
   onPageChange,
 }: Props) => {
   const pageTotal = Math.ceil(total / perPage);
   const arr = getNumbers(1, pageTotal);
+
+  if (currentPage) {
+  }
 
   return (
     <ul className="pagination">
@@ -25,17 +29,22 @@ export const Pagination = ({
           href="#prev"
           aria-disabled="true"
         >
-          «{pageTotal}
+          «
         </a>
       </li>
 
-      {arr.map(num => (
-        <li key={num} className="page-item">
-          <a data-cy="pageLink" className="page-link" href={`#${num}`}>
-            {num}
-          </a>
-        </li>
-      ))}
+      {arr.map(num => {
+        return (
+          <li
+            key={num}
+            className={cn('page-item', { active: num === currentPage })}
+          >
+            <a data-cy="pageLink" className="page-link" href={`#${num}`}>
+              {num}
+            </a>
+          </li>
+        );
+      })}
 
       <li className="page-item">
         <a

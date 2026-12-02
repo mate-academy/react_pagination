@@ -39,7 +39,7 @@ export const App: React.FC = () => {
       <Pagination
         total={42}
         perPage={5}
-        currentPage={1}
+        currentPage={4}
         onPageChange={page => console.log(page)}
       />
       {/* <Pagination /> */}
