@@ -20,7 +20,7 @@ export const App: React.FC = () => {
 
   const visibleItems = items.slice(first, last);
 
-  console.log('page:', pageCurrent, 'perPage:', elOnPage); // perevirka)
+  // console.log('page:', pageCurrent, 'perPage:', elOnPage); // perevirka)
 
   return (
     <div className="container">
