@@ -16,42 +16,64 @@ export const Pagination = ({
 }: Props) => {
   const pageTotal = Math.ceil(total / perPage);
   const arr = getNumbers(1, pageTotal);
-
-  if (currentPage) {
-  }
+  const first = 1;
+  const last = pageTotal;
 
   return (
     <ul className="pagination">
-      <li className="page-item disabled">
+      <li className={cn('page-item', { disabled: currentPage === first })}>
         <a
           data-cy="prevLink"
           className="page-link"
           href="#prev"
-          aria-disabled="true"
+          aria-disabled={currentPage === first}
+          onClick={event => {
+            event.preventDefault();
+
+            if (currentPage !== first) {
+              onPageChange(currentPage - 1);
+            }
+          }}
         >
           «
         </a>
       </li>
 
-      {arr.map(num => {
-        return (
-          <li
-            key={num}
-            className={cn('page-item', { active: num === currentPage })}
-          >
-            <a data-cy="pageLink" className="page-link" href={`#${num}`}>
-              {num}
-            </a>
-          </li>
-        );
-      })}
+      {arr.map(num => (
+        <li
+          key={num}
+          className={cn('page-item', { active: num === currentPage })}
+        >
+          <a
+            data-cy="pageLink"
+            className="page-link"
+            href={`#${num}`}
+            onClick={event => {
+              event.preventDefault();
 
-      <li className="page-item">
+              if (num !== currentPage) {
+                onPageChange(num);
+              }
+            }}
+          >
+            {num}
+          </a>
+        </li>
+      ))}
+
+      <li className={cn('page-item', { disabled: currentPage === last })}>
         <a
           data-cy="nextLink"
           className="page-link"
           href="#next"
-          aria-disabled="false"
+          aria-disabled={currentPage === last}
+          onClick={event => {
+            event.preventDefault();
+
+            if (currentPage !== last) {
+              onPageChange(currentPage + 1);
+            }
+          }}
         >
           »
         </a>
