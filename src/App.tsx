@@ -1,19 +1,34 @@
-import React from 'react';
+import React, { useState } from 'react';
 import './App.css';
 import { getNumbers } from './utils';
 import { Pagination } from './components/Pagination';
 
 // eslint-disable-next-line @typescript-eslint/no-unused-vars
 const items = getNumbers(1, 42).map(n => `Item ${n}`);
-// console.log(items);
 
 export const App: React.FC = () => {
+  const [pageCurrent, setPageCurrent] = useState(1);
+  const [elOnPage, setElOnPage] = useState(5);
+  // console.log(pageCurrent); // perevirka)
+
+  const total = items.length;
+  const last = pageCurrent * elOnPage;
+  const first = last - elOnPage;
+
+  const from = first + 1;
+  const to = Math.min(last, total);
+
+  const visibleItems = items.slice(first, last);
+
+  console.log('page:', pageCurrent, 'perPage:', elOnPage); // perevirka)
+
   return (
     <div className="container">
       <h1>Items with Pagination</h1>
 
       <p className="lead" data-cy="info">
-        Page 1 (items 1 - 5 of 42)
+        {/* Page 1 (items 1 - 5 of 42) */}
+        Page {pageCurrent} (items {from} - {to} of 42)
       </p>
 
       <div className="form-group row">
@@ -22,6 +37,13 @@ export const App: React.FC = () => {
             data-cy="perPageSelector"
             id="perPageSelector"
             className="form-control"
+            value={elOnPage}
+            onChange={event => {
+              const valueNumber = Number(event.target.value);
+
+              setElOnPage(valueNumber);
+              setPageCurrent(1);
+            }}
           >
             <option value="3">3</option>
             <option value="5">5</option>
@@ -38,101 +60,20 @@ export const App: React.FC = () => {
       {/* Move this markup to Pagination */}
       <Pagination
         total={42}
-        perPage={5}
-        currentPage={9}
-        onPageChange={page => console.log(page)}
+        perPage={elOnPage}
+        currentPage={pageCurrent}
+        onPageChange={numPage => setPageCurrent(numPage)}
       />
 
       <ul>
-        <li data-cy="item">Item 1</li>
-        <li data-cy="item">Item 2</li>
-        <li data-cy="item">Item 3</li>
-        <li data-cy="item">Item 4</li>
-        <li data-cy="item">Item 5</li>
+        {visibleItems.map(el => (
+          <li key={el} data-cy="item">
+            {el}
+          </li>
+        ))}
       </ul>
     </div>
   );
 };
 
 export default App;
-
-// =====================================================================
-
-//       <ul className="pagination">
-//         <li className="page-item disabled">
-//           <a
-//             data-cy="prevLink"
-//             className="page-link"
-//             href="#prev"
-//             aria-disabled="true">
-//             «
-//           </a>
-//         </li>
-//         <li className="page-item active">
-//           <a data-cy="pageLink" className="page-link" href="#1">
-//             1
-//           </a>
-//         </li>
-//         <li className="page-item">
-//           <a data-cy="pageLink" className="page-link" href="#2">
-//             2
-//           </a>
-//         </li>
-//         <li className="page-item">
-//           <a data-cy="pageLink" className="page-link" href="#3">
-//             3
-//           </a>
-//         </li>
-//         <li className="page-item">
-//           <a data-cy="pageLink" className="page-link" href="#4">
-//             4
-//           </a>
-//         </li>
-//         <li className="page-item">
-//           <a data-cy="pageLink" className="page-link" href="#5">
-//             5
-//           </a>
-//         </li>
-//         <li className="page-item">
-//           <a data-cy="pageLink" className="page-link" href="#6">
-//             6
-//           </a>
-//         </li>
-//         <li className="page-item">
-//           <a data-cy="pageLink" className="page-link" href="#7">
-//             7
-//           </a>
-//         </li>
-//         <li className="page-item">
-//           <a data-cy="pageLink" className="page-link" href="#8">
-//             8
-//           </a>
-//         </li>
-//         <li className="page-item">
-//           <a data-cy="pageLink" className="page-link" href="#9">
-//             9
-//           </a>
-//         </li>
-//         <li className="page-item">
-//           <a
-//             data-cy="nextLink"
-//             className="page-link"
-//             href="#next"
-//             aria-disabled="false"
-//           >
-//             »
-//           </a>
-//         </li>
-//       </ul>
-//       <ul>
-//         <li data-cy="item">Item 1</li>
-//         <li data-cy="item">Item 2</li>
-//         <li data-cy="item">Item 3</li>
-//         <li data-cy="item">Item 4</li>
-//         <li data-cy="item">Item 5</li>
-//       </ul>
-//     </div>
-//   );
-// };
-
-// export default App;
