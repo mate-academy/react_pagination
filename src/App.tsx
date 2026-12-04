@@ -1,34 +1,36 @@
-import React, { useState } from 'react';
+import React from 'react';
 import './App.css';
 import { getNumbers } from './utils';
 import { Pagination } from './components/Pagination';
+import { useSearchParams } from 'react-router-dom';
 
-// eslint-disable-next-line @typescript-eslint/no-unused-vars
 const items = getNumbers(1, 42).map(n => `Item ${n}`);
 
 export const App: React.FC = () => {
-  const [pageCurrent, setPageCurrent] = useState(1);
-  const [elOnPage, setElOnPage] = useState(5);
-  // console.log(pageCurrent); // perevirka)
+  const [searchParams, setSearchParams] = useSearchParams();
+
+  const currentPage = Number(searchParams.get('page')) || 1;
+  const perPage = Number(searchParams.get('perPage')) || 5;
 
   const total = items.length;
-  const last = pageCurrent * elOnPage;
-  const first = last - elOnPage;
+  const start = (currentPage - 1) * perPage;
+  const end = Math.min(start + perPage, total);
+  const visibleItems = items.slice(start, end);
 
-  const from = first + 1;
-  const to = Math.min(last, total);
+  const handlePageChange = (page: number) => {
+    setSearchParams({ page: String(page), perPage: String(perPage) });
+  };
 
-  const visibleItems = items.slice(first, last);
-
-  // console.log('page:', pageCurrent, 'perPage:', elOnPage); // perevirka)
+  const handlePerPageChange = (event: React.ChangeEvent<HTMLSelectElement>) => {
+    setSearchParams({ page: '1', perPage: event.target.value });
+  };
 
   return (
     <div className="container">
       <h1>Items with Pagination</h1>
 
       <p className="lead" data-cy="info">
-        {/* Page 1 (items 1 - 5 of 42) */}
-        Page {pageCurrent} (items {from} - {to} of 42)
+        Page {currentPage} (items {start + 1} - {end} of {total})
       </p>
 
       <div className="form-group row">
@@ -37,13 +39,8 @@ export const App: React.FC = () => {
             data-cy="perPageSelector"
             id="perPageSelector"
             className="form-control"
-            value={elOnPage}
-            onChange={event => {
-              const valueNumber = Number(event.target.value);
-
-              setElOnPage(valueNumber);
-              setPageCurrent(1);
-            }}
+            value={perPage}
+            onChange={handlePerPageChange}
           >
             <option value="3">3</option>
             <option value="5">5</option>
@@ -57,18 +54,17 @@ export const App: React.FC = () => {
         </label>
       </div>
 
-      {/* Move this markup to Pagination */}
       <Pagination
-        total={42}
-        perPage={elOnPage}
-        currentPage={pageCurrent}
-        onPageChange={numPage => setPageCurrent(numPage)}
+        total={total}
+        perPage={perPage}
+        currentPage={currentPage}
+        onPageChange={handlePageChange}
       />
 
       <ul>
-        {visibleItems.map(el => (
-          <li key={el} data-cy="item">
-            {el}
+        {visibleItems.map(item => (
+          <li key={item} data-cy="item">
+            {item}
           </li>
         ))}
       </ul>
