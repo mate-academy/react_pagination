@@ -1,4 +1,5 @@
-import React, { useState } from 'react';
+import React from 'react';
+import { useSearchParams } from 'react-router-dom';
 import './App.css';
 import { getNumbers } from './utils';
 import { Pagination } from './components/Pagination';
@@ -6,12 +7,27 @@ import { Pagination } from './components/Pagination';
 const items = getNumbers(1, 42).map(n => `Item ${n}`);
 
 export const App: React.FC = () => {
-  const [perPage, setPerPage] = useState(5);
-  const [currentPage, setCurrentPage] = useState(1);
+  const [searchParams, setSearchParams] = useSearchParams();
+
+  const perPage = Number(searchParams.get('perPage')) || 5;
+  const currentPage = Number(searchParams.get('page')) || 1;
+
+  const updateSearchParams = (newPage: number, newPerPage: number) => {
+    const params = new URLSearchParams(searchParams);
+
+    params.set('page', String(newPage));
+    params.set('perPage', String(newPerPage));
+    setSearchParams(params);
+  };
 
   const handlePerPageChange = (event: React.ChangeEvent<HTMLSelectElement>) => {
-    setPerPage(Number(event.target.value));
-    setCurrentPage(1);
+    const newPerPage = Number(event.target.value);
+
+    updateSearchParams(1, newPerPage);
+  };
+
+  const handlePageChange = (newPage: number) => {
+    updateSearchParams(newPage, perPage);
   };
 
   const total = items.length;
@@ -52,7 +68,7 @@ export const App: React.FC = () => {
         total={total}
         perPage={perPage}
         currentPage={currentPage}
-        onPageChange={setCurrentPage}
+        onPageChange={handlePageChange}
       />
 
       <ul>
