@@ -29,7 +29,7 @@ export const Pagination: React.FC<Props> = ({
         <a
           data-cy="prevLink"
           className="page-link"
-          href="#prev"
+          href={`#${currentPage}`}
           aria-disabled={isFirstPage ? 'true' : 'false'}
           onClick={() => {
             if (!isFirstPage) {
@@ -69,7 +69,7 @@ export const Pagination: React.FC<Props> = ({
         <a
           data-cy="nextLink"
           className="page-link"
-          href="#next"
+          href={`#${currentPage}`}
           aria-disabled={isLastPage ? 'true' : 'false'}
           onClick={() => {
             if (!isLastPage) {
