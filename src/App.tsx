@@ -9,17 +9,12 @@ const items: string[] = getNumbers(1, 42).map(n => `Item ${n}`);
 
 export const App: React.FC = () => {
   const [searchParams, setSearchParams] = useSearchParams();
-  const pageFromUrl = () => {
-    return searchParams.get('page') !== null
-      ? Number(searchParams.get('page'))
-      : 1;
-  };
-
-  const perPageFromUrl = () => {
-    return searchParams.get('perPage') !== null
+  const pageFromUrl =
+    searchParams.get('page') !== null ? Number(searchParams.get('page')) : 1;
+  const perPageFromUrl =
+    searchParams.get('perPage') !== null
       ? Number(searchParams.get('perPage'))
       : 5;
-  };
 
   const [selectItemsPerPage, setselectItemsPerPage] =
     useState<number>(perPageFromUrl);
